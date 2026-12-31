@@ -150,5 +150,17 @@ $("#saveProfile").onclick=()=>{data.name=$("#studentName").value.trim().slice(0,
 $("#exportData").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pulso-backup-"+dateKey()+".json";a.click();URL.revokeObjectURL(a.href)};
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 render();renderTimer();
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(registration => {
+        console.log("PULSO: Service Worker ativo", registration);
+      })
+      .catch(error => {
+        console.error("Erro no Service Worker:", error);
+      });
+  });
+}
 </script>
 </body></html>
